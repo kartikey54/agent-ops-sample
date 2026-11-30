@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "_doc": "Fresh-context tick state. tick.sh and gates.py own gates, schedule bookkeeping and counters. The model owns pending_owner_asks, in_flight, next_actions and notes. Keep it valid JSON.",
+  "last_tick": null,
+  "last_claude_run": null,
+  "loop_end": null,
+  "owner_contact": "YOUR_CONTACT_PLACEHOLDER",
+  "pending_owner_asks": [
+    {
+      "id": "A1",
+      "ask": "Example: which of two options should the agent pursue?",
+      "source": "tick 2026-01-01",
+      "status": "open"
+    },
+    {
+      "id": "S1",
+      "ask": "Standing rule: every outbound message to a person needs a per-message yes",
+      "source": "AGENTS-GUIDE.md 2",
+      "status": "standing"
+    }
+  ],
+  "in_flight": [
+    {
+      "id": "task-1",
+      "task": "One-line description, current slice, and what blocks it",
+      "due": null
+    }
+  ],
+  "next_actions": [],
+  "notes": [],
+  "counters": {
+    "ticks": 0,
+    "claude_runs": 0,
+    "claude_failures": 0,
+    "gates_fired": 0,
+    "owner_email_last": 0
+  },
+  "gates": {
+    "pending_triggers": [],
+    "seen_keys": []
+  },
+  "gate_commands": [
+    {
+      "name": "inbox_files",
+      "enabled": true,
+      "run": "ls ${AGENT_HOME}/inbox 2>/dev/null | sed 's/^/NEW /'",
+      "fire_if": "^NEW ",
+      "model": "sonnet",
+      "task": "Process the new files listed in the trigger detail, then move them out of inbox."
+    }
+  ],
+  "schedule": {
+    "daily_review": {
+      "enabled": false,
+      "kind": "claude",
+      "times": [
+        "08:00"
+      ],
+      "model": "sonnet",
+      "task": "Summarize in_flight and next_actions for the owner.",
+      "last_run": null
+    }
+  }
+}
